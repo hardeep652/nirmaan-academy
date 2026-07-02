@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { motion } from "framer-motion";
 import BrandLogo from "./BrandLogo";
 
 export default function Navbar() {
@@ -19,9 +18,8 @@ export default function Navbar() {
   ];
 
   return (
-    <motion.nav
-      initial={false}
-      className="fixed top-0 w-full z-50 bg-gradient-to-r from-blue-900/96 to-blue-700/94"
+    <nav
+      className="fixed top-0 w-full z-50 bg-gradient-to-r from-blue-900/96 to-blue-700/94 will-change-transform"
       style={{
         background: "linear-gradient(90deg, rgba(6,43,91,0.96), rgba(10,77,157,0.94))",
       }}
@@ -115,6 +113,6 @@ export default function Navbar() {
           </div>
         )}
       </div>
-    </motion.nav>
+    </nav>
   );
 }

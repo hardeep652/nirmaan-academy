@@ -1,16 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function InstantCallback() {
   const [isOpen, setIsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  // Portal ne body ma mount karva mate (SSR safe)
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleCall = () => {
     window.location.href = "tel:+917043412251";
   };
 
-  return (
+  const content = (
     <>
       {/* Floating Button */}
       <motion.button
@@ -19,7 +26,7 @@ export default function InstantCallback() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-50 flex items-center justify-center gap-2 size-14 sm:size-auto sm:px-5 sm:py-3 rounded-full gradient-orange text-white font-bold shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-shadow"
+        className="fixed bottom-6 right-6 z-50 flex items-center justify-center gap-2 size-14 sm:size-auto sm:px-5 sm:py-3 rounded-full gradient-orange text-white font-bold shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-shadow will-change-transform"
       >
         <i className="bi bi-telephone-fill text-lg"></i>
         <span className="hidden sm:inline">Call Me in 5 Mins</span>
@@ -164,4 +171,12 @@ export default function InstantCallback() {
       </AnimatePresence>
     </>
   );
+
+  // Server par ke pahela render pahela mount na thay tyare kai render nathi karvu
+  if (!mounted) return null;
+
+  // document.body ma directly portal thi render - koi pan parent na
+  // transform/filter/perspective ni asar avti nathi, etle button
+  // scroll karta viewport ma j fixed rahese
+  return createPortal(content, document.body);
 }

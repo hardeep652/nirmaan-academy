@@ -7,7 +7,7 @@ import AnimatedCounter from "./ui/AnimatedCounter";
 const stats = [
   { target: 2500, suffix: "+", label: "Students Trained" },
   { target: 180, suffix: "+", label: "Top Rankers" },
-  { target: 96, suffix: "%", label: "Success Rate" },
+  { target: 100, suffix: "%", label: "Success Rate" },
   { target: 12, suffix: "+", label: "Years Experience" },
 ];
 

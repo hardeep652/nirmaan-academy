@@ -41,9 +41,6 @@ export default function ResultsSection() {
   }, []);
 
   const scrollRef = useRef<HTMLDivElement>(null);
-  const isJumpingRef = useRef(false);
-
-  const displayItems = rankers.length > 0 ? [...rankers, rankers[0]] : [];
 
   const scrollTo = useCallback((idx: number, smooth: boolean) => {
     const container = scrollRef.current;
@@ -55,43 +52,23 @@ export default function ResultsSection() {
 
   const next = useCallback(() => {
     if (rankers.length === 0) return;
-    if (isJumpingRef.current) return;
     setCurrentIndex((prev) => {
       const nextIdx = prev + 1;
-      if (nextIdx >= displayItems.length) return prev;
+      if (nextIdx >= rankers.length) return prev;
       scrollTo(nextIdx, true);
-      if (nextIdx === displayItems.length - 1) {
-        isJumpingRef.current = true;
-        setTimeout(() => {
-          setCurrentIndex(0);
-          scrollTo(0, false);
-          setTimeout(() => { isJumpingRef.current = false; }, 100);
-        }, 500);
-      }
       return nextIdx;
     });
-  }, [rankers.length, displayItems.length, scrollTo]);
+  }, [rankers.length, scrollTo]);
 
   const prev = useCallback(() => {
     if (rankers.length === 0) return;
-    if (isJumpingRef.current) return;
     setCurrentIndex((prev) => {
-      if (prev === 0) {
-        scrollTo(displayItems.length - 1, false);
-        setCurrentIndex(rankers.length - 1);
-        scrollTo(rankers.length - 1, true);
-        return rankers.length - 1;
-      }
+      if (prev === 0) return prev;
       const prevIdx = prev - 1;
       scrollTo(prevIdx, true);
       return prevIdx;
     });
-  }, [rankers.length, displayItems.length, scrollTo]);
-
-  const scrollToIndex = useCallback((idx: number) => {
-    setCurrentIndex(idx);
-    scrollTo(idx, true);
-  }, [scrollTo]);
+  }, [rankers.length, scrollTo]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -147,7 +124,7 @@ export default function ResultsSection() {
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
               >
-                {displayItems.map((ranker, idx) => (
+                {rankers.map((ranker, idx) => (
                   <div key={idx} className="flex-shrink-0 w-48 sm:w-56 snap-start">
                     <PremiumCard className="relative text-center h-full">
 

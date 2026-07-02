@@ -106,7 +106,7 @@ export default function Footer() {
             © {currentYear} <span className="text-blue-400">Nirmaan</span> <span className="text-orange-400">Academy</span>. All rights reserved.
           </p>
           <p className="text-center text-gray-500 text-xs mt-2">
-            Developed by <span className="text-blue-400">Harsh Darji</span> & <span className="text-orange-400">HardeepSinh Parmar</span>
+            Developed by <a href="https://www.linkedin.com/in/harshdarjidev" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Harsh Darji</a> & <a href="https://www.linkedin.com/in/hardeepsinh-dev/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">HardeepSinh Parmar</a>
           </p>
         </div>
       </div>

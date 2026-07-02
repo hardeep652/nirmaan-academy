@@ -1,22 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import BrandLogo from "./BrandLogo";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [hasScrolled, setHasScrolled] = useState(false);
   const [showLogo] = useState(true);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setHasScrolled(window.scrollY > 30);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const navLinks = [
     { label: "Home", href: "/" },
@@ -30,15 +21,9 @@ export default function Navbar() {
   return (
     <motion.nav
       initial={false}
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        hasScrolled
-          ? "backdrop-blur-md shadow-md"
-          : "bg-gradient-to-r from-blue-900/96 to-blue-700/94"
-      }`}
+      className="fixed top-0 w-full z-50 bg-gradient-to-r from-blue-900/96 to-blue-700/94"
       style={{
-        background: hasScrolled
-          ? "linear-gradient(90deg, rgba(6,43,91,0.96), rgba(10,77,157,0.94))"
-          : "linear-gradient(90deg, rgba(6,43,91,0.96), rgba(10,77,157,0.94))",
+        background: "linear-gradient(90deg, rgba(6,43,91,0.96), rgba(10,77,157,0.94))",
       }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

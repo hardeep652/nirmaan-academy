@@ -4,7 +4,7 @@ import { query } from "@/lib/prisma";
 export async function GET() {
   try {
     const result = await query(
-      'SELECT image_url, student_name, course, marks, rank, display_order FROM student_data WHERE featured = true ORDER BY display_order ASC'
+      'SELECT image_url, student_name, course, marks, rank, display_order FROM student_data ORDER BY rank ASC'
     );
 
     const topRankers = result.rows.map((s: any) => ({

@@ -32,7 +32,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nirmaanacademy.com"
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Nirmaan Academy | DDCET Coaching in Ahmedabad",
+    default: "Nirmaan Academy | Engineering Classes in Ahmedabad",
     template: "%s | Nirmaan Academy",
   },
   description:
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: "Nirmaan Academy",
-    title: "Nirmaan Academy | DDCET Coaching in Ahmedabad",
+    title: "Nirmaan Academy | Engineering Classes in Ahmedabad",
     description:
       "Nirmaan Academy offers expert DDCET coaching, degree engineering, and diploma engineering classes in Ahmedabad with 2500+ trained students and 180+ top rankers.",
     url: "/",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nirmaan Academy | DDCET Coaching in Ahmedabad",
+    title: "Nirmaan Academy | Engineering Classes in Ahmedabad",
     description:
       "Nirmaan Academy offers expert DDCET coaching, degree engineering, and diploma engineering classes in Ahmedabad with 2500+ trained students and 180+ top rankers.",
     images: ["/nirmaan-logo.png"],

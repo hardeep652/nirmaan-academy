@@ -85,7 +85,7 @@ export default function HeroSection() {
             className="text-center lg:text-left space-y-4 sm:space-y-6"
           >
             <motion.div variants={itemVariants}>
-              <SectionBadge text="DDCET Coaching in Ahmedabad" />
+              <SectionBadge text="Engineering Classes in Ahmedabad" />
             </motion.div>
 
             <motion.h1

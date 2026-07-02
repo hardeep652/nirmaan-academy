@@ -35,10 +35,7 @@ export default function PlacementReportSection() {
           if (res.ok) {
             const students: StudentData[] = await res.json();
             if (students.length > 0) {
-              const sorted = students.sort((a, b) => 
-                (a.displayOrder || 999) - (b.displayOrder || 999)
-              );
-              grouped[year.toString()] = sorted;
+              grouped[year.toString()] = students;
             }
           }
         }

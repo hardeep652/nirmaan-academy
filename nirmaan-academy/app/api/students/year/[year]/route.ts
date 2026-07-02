@@ -17,7 +17,7 @@ export async function GET(
     }
 
     const result = await query(
-      'SELECT * FROM student_data WHERE featured = true AND admission_year = $1 ORDER BY display_order ASC',
+      'SELECT * FROM student_data WHERE admission_year = $1 ORDER BY rank ASC',
       [yearNum]
     );
 

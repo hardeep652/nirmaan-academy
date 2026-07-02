@@ -13,7 +13,7 @@ export default function GalleryPage() {
   return (
     <>
       <Navbar />
-      <div className="pt-20">
+      <div className="pt-16 sm:pt-20">
         <GallerySection />
       </div>
       <Footer />

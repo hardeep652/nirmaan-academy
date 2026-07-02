@@ -157,12 +157,22 @@ h6 {
   animation: floatOrb 7s ease-in-out infinite;
 }
 
-/* Android Chrome can recompose fixed overlays during scroll if they are
-   aggressively promoted to their own layer. Keep the anchor stable and only
-   let the inner control animate. */
-.android-fixed-stable {
-  transform: translate3d(0, 0, 0);
-  -webkit-transform: translate3d(0, 0, 0);
+/* Android Chrome can shift fixed overlays when the visual viewport changes.
+   These classes compensate for the browser chrome offset so the controls stay
+   pinned in the same visible location. */
+.android-fixed-top-lock {
+  top: calc(var(--android-vv-top, 0px) + 0px);
+  transform: none;
+  -webkit-transform: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: auto;
+}
+
+.android-fixed-bottom-lock {
+  bottom: calc(1.5rem + var(--android-vv-bottom, 0px));
+  transform: none;
+  -webkit-transform: none;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   will-change: auto;

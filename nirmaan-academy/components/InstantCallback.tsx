@@ -7,12 +7,10 @@ import { motion, AnimatePresence } from "framer-motion";
 export default function InstantCallback() {
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [isAndroid, setIsAndroid] = useState(false);
 
   // Portal ne body ma mount karva mate (SSR safe)
   useEffect(() => {
     setMounted(true);
-    setIsAndroid(/Android/i.test(navigator.userAgent));
   }, []);
 
   const handleCall = () => {
@@ -22,11 +20,7 @@ export default function InstantCallback() {
   const content = (
     <>
       {/* Floating Button */}
-      <div
-        className={`fixed bottom-6 right-6 z-50 ${
-          isAndroid ? "android-fixed-stable" : ""
-        }`}
-      >
+      <div className="fixed bottom-6 right-6 z-50 android-fixed-bottom-lock">
         <motion.button
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}

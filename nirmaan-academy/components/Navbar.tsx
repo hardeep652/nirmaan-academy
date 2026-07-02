@@ -1,17 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import BrandLogo from "./BrandLogo";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [showLogo] = useState(true);
-  const [isAndroid, setIsAndroid] = useState(false);
-
-  useEffect(() => {
-    setIsAndroid(/Android/i.test(navigator.userAgent));
-  }, []);
 
   const navLinks = [
     { label: "Home", href: "/" },
@@ -24,9 +19,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 bg-gradient-to-r from-blue-900/96 to-blue-700/94 ${
-        isAndroid ? "android-fixed-stable" : ""
-      }`}
+      className="fixed top-0 w-full z-50 bg-gradient-to-r from-blue-900/96 to-blue-700/94 android-fixed-top-lock"
       style={{
         background: "linear-gradient(90deg, rgba(6,43,91,0.96), rgba(10,77,157,0.94))",
       }}
@@ -70,9 +63,7 @@ export default function Navbar() {
           {/* Mobile Hamburger */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className={`lg:hidden text-white text-2xl flex flex-col gap-1 p-2 ${
-              isAndroid ? "android-fixed-stable" : ""
-            }`}
+            className="lg:hidden text-white text-2xl flex flex-col gap-1 p-2"
             aria-label="Toggle navigation menu"
           >
             <span

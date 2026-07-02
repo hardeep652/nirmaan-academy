@@ -12,13 +12,15 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <HeroSection />
-      <StatsStrip />
-      <WhyChooseUs />
-      <ResultsSection />
-      <TestimonialsSection />
-      <CtaBanner />
-      <SuccessJourneySection />
+      <div className="pt-20">
+        <HeroSection />
+        <StatsStrip />
+        <WhyChooseUs />
+        <ResultsSection />
+        <TestimonialsSection />
+        <CtaBanner />
+        <SuccessJourneySection />
+      </div>
       <Footer />
     </>
   );

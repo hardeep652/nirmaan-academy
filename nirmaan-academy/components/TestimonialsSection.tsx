@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import SectionBadge from "./ui/SectionBadge";
 import PremiumCard from "./ui/PremiumCard";
@@ -21,7 +21,6 @@ export default function TestimonialsSection() {
   const touchStartX = useRef(0);
 
   const items: GoogleReview[] = reviewsData.reviews.slice(0, 7);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const next = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % items.length);
@@ -33,25 +32,7 @@ export default function TestimonialsSection() {
     );
   }, [items.length]);
 
-  const startAutoPlay = useCallback(() => {
-    if (intervalRef.current) clearInterval(intervalRef.current);
-    intervalRef.current = setInterval(() => next(), 3000);
-  }, [next]);
-
-  const stopAutoPlay = useCallback(() => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-  }, []);
-
-  useEffect(() => {
-    startAutoPlay();
-    return () => stopAutoPlay();
-  }, [startAutoPlay, stopAutoPlay]);
-
   const handleTouchStart = (e: React.TouchEvent) => {
-    stopAutoPlay();
     touchStartX.current = e.touches[0].clientX;
   };
 
@@ -61,7 +42,6 @@ export default function TestimonialsSection() {
       if (diff > 0) next();
       else prev();
     }
-    startAutoPlay();
   };
 
   const renderStars = (rating: number) => {
@@ -172,7 +152,7 @@ export default function TestimonialsSection() {
                 {items.map((_, idx) => (
                   <button
                     key={idx}
-                    onClick={() => { stopAutoPlay(); setCurrentIndex(idx); startAutoPlay(); }}
+                    onClick={() => setCurrentIndex(idx)}
                     className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full transition-colors ${
                       idx === currentIndex ? "bg-orange-500" : "bg-gray-300"
                     }`}

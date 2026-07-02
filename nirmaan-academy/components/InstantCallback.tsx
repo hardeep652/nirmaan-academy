@@ -118,7 +118,7 @@ export default function InstantCallback() {
                     Admission Helpline
                   </p>
 
-                  <div className="text-3xl font-bold text-[#062b5b] mb-2">
+                  <div className="text-xl sm:text-2xl font-bold text-[#062b5b] mb-2">
                     +91 70434 12251
                   </div>
 

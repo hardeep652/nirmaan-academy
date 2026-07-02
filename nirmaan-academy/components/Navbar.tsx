@@ -95,7 +95,7 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="lg:hidden border-t border-white border-opacity-10 overflow-y-auto max-h-[calc(100vh-4rem)]">
+          <div className="lg:hidden border-t border-white border-opacity-10 overflow-y-auto max-h-[calc(100dvh-4rem)]">
             <div className="flex flex-col gap-1 py-4 px-2">
               {navLinks.map((link) => (
                 <Link

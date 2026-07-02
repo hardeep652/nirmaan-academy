@@ -22,7 +22,7 @@ export default function GlassCard({
         damping: 30,
       }}
       {...motionProps}
-      className={`glass-effect border border-white border-opacity-24 rounded-[var(--radius-lg)] p-6 ${className}`}
+      className={`glass-effect border border-white border-opacity-24 rounded-[var(--radius-lg)] p-4 sm:p-6 ${className}`}
     >
       {children}
     </motion.div>

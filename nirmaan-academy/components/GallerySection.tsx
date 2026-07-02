@@ -215,7 +215,7 @@ export default function GallerySection() {
                       </motion.div>
                     </div>
                     {/* Right: Images 65% 2x3 grid */}
-                    <div className="w-full md:w-[79%] grid grid-cols-3 gap-5 content-center">
+                    <div className="w-full md:w-[70%] grid grid-cols-3 gap-5 content-center">
                       {[0, 1, 2, 3, 4, 5].map((slotIdx) => {
                         const imgIdx = slotIdx + 2;
                         const imgUrl = category.images?.[imgIdx];

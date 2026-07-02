@@ -147,7 +147,7 @@ export default function ResultsSection() {
                         {ranker.studentName}
                       </h3>
 
-                      <p className="text-orange-600 font-bold text-center mt-1 text-xs sm:text-sm leading-tight whitespace-nowrap">
+                      <p className="text-orange-600 font-bold text-center mt-1 text-xs sm:text-sm leading-tight">
                         Rank: {ranker.rank} | Marks: {ranker.percentage}
                       </p>
 

@@ -104,7 +104,7 @@ export default function PlacementReportSection() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.15 }}
-                className="grid grid-cols-2 gap-4 sm:gap-6"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6"
               >
                 {students.map((student) => (
                   <motion.div key={student.id} variants={itemVariants}>
@@ -125,7 +125,7 @@ export default function PlacementReportSection() {
 
                         {/* Content */}
                         <div className="min-w-0 flex-grow text-center sm:text-left">
-                          <h4 className="mb-1 text-lg font-bold text-gray-900 sm:text-xl whitespace-nowrap">
+                          <h4 className="mb-1 text-lg font-bold text-gray-900 sm:text-xl">
                             {student.studentName}
                           </h4>
                           

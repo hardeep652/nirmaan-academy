@@ -22,7 +22,7 @@ export default function PremiumCard({
         damping: 30,
       }}
       {...motionProps}
-      className={`bg-white bg-opacity-94 border border-blue-900 border-opacity-10 rounded-[var(--radius-lg)] p-8 ${className}`}
+      className={`bg-white bg-opacity-94 border border-blue-900 border-opacity-10 rounded-[var(--radius-lg)] p-4 sm:p-6 lg:p-8 ${className}`}
     >
       {children}
     </motion.div>

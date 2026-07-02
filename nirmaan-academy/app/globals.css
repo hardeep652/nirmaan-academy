@@ -156,3 +156,14 @@ h6 {
 .float-orb {
   animation: floatOrb 7s ease-in-out infinite;
 }
+
+/* Android Chrome can recompose fixed overlays during scroll if they are
+   aggressively promoted to their own layer. Keep the anchor stable and only
+   let the inner control animate. */
+.android-fixed-stable {
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: auto;
+}

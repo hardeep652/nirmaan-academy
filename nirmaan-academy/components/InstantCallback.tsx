@@ -7,10 +7,12 @@ import { motion, AnimatePresence } from "framer-motion";
 export default function InstantCallback() {
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [isAndroid, setIsAndroid] = useState(false);
 
   // Portal ne body ma mount karva mate (SSR safe)
   useEffect(() => {
     setMounted(true);
+    setIsAndroid(/Android/i.test(navigator.userAgent));
   }, []);
 
   const handleCall = () => {
@@ -20,17 +22,23 @@ export default function InstantCallback() {
   const content = (
     <>
       {/* Floating Button */}
-      <motion.button
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-50 flex items-center justify-center gap-2 size-14 sm:size-auto sm:px-5 sm:py-3 rounded-full gradient-orange text-white font-bold shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-shadow will-change-transform"
+      <div
+        className={`fixed bottom-6 right-6 z-50 ${
+          isAndroid ? "android-fixed-stable" : ""
+        }`}
       >
-        <i className="bi bi-telephone-fill text-lg"></i>
-        <span className="hidden sm:inline">Call Me in 5 Mins</span>
-      </motion.button>
+        <motion.button
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => setIsOpen(true)}
+          className="flex items-center justify-center gap-2 size-14 sm:size-auto sm:px-5 sm:py-3 rounded-full gradient-orange text-white font-bold shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-shadow"
+        >
+          <i className="bi bi-telephone-fill text-lg"></i>
+          <span className="hidden sm:inline">Call Me in 5 Mins</span>
+        </motion.button>
+      </div>
 
       {/* Modal */}
       <AnimatePresence>

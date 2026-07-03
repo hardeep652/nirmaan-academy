@@ -15,7 +15,7 @@ const historyTimeline = [
 
 export default function AboutSection() {
   return (
-    <section className="section-space bg-blue-50">
+    <section id="about" className="section-space bg-blue-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* 1. Nirmaan Academy Introduction */}

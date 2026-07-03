@@ -1,8 +1,9 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import PlacementReportSection from "@/components/PlacementReportSection";
 import Footer from "@/components/Footer";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Admission Outcome Report | Nirmaan Academy",
   description: "See where our DDCET rankers and toppers secured admission after studying at Nirmaan Academy.",
 };

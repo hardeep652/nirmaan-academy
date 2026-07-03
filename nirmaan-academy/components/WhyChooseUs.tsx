@@ -58,7 +58,7 @@ const itemVariants = {
 
 export default function WhyChooseUs() {
   return (
-    <section className="section-space bg-white">
+    <section id="why-choose-us" className="section-space bg-white">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div

@@ -33,7 +33,6 @@ const itemVariants = {
 export default function StatsStrip() {
   return (
     <section
-      id="about"
       className="section-space bg-blue-50 border-y border-blue-100/50"
     >
       <div className="max-w-7xl mx-auto">

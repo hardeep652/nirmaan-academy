@@ -35,6 +35,9 @@ export const metadata: Metadata = {
     default: "Nirmaan Academy | Engineering Classes in Ahmedabad",
     template: "%s | Nirmaan Academy",
   },
+  icons: {
+    icon: "https://res.cloudinary.com/dkzmths4e/image/upload/v1781945973/lsqjzszlc5gwtbg7z4qg.png",
+  },
   description:
     "Nirmaan Academy offers expert DDCET coaching, degree engineering, and diploma engineering classes in Ahmedabad with 2500+ trained students and 180+ top rankers.",
   keywords: [
@@ -56,7 +59,7 @@ export const metadata: Metadata = {
     title: "Nirmaan Academy | Engineering Classes in Ahmedabad",
     description:
       "Nirmaan Academy offers expert DDCET coaching, degree engineering, and diploma engineering classes in Ahmedabad with 2500+ trained students and 180+ top rankers.",
-    url: "/",
+    url: siteUrl,
     images: [
       {
         url: "/nirmaan-logo.png",
@@ -105,8 +108,12 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
         />
+        <meta name="theme-color" content="#062b5b" />
+        <link rel="manifest" href="/manifest.json" />
+        <link rel="apple-touch-icon" href="/nirmaan-logo.png" />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+        <link rel="alternate" hrefLang="en-in" href={siteUrl} />
       </head>
       <body className="min-h-screen flex flex-col bg-white overflow-x-hidden">
         <AppShell>

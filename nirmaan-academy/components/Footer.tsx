@@ -57,13 +57,13 @@ export default function Footer() {
             <h4 className="font-bold text-lg mb-6">Our Programs</h4>
             <ul className="space-y-3">
               <li>
-                <Link href="#courses" className="text-gray-400 hover:text-orange-400 transition-colors text-sm">Diploma in Engineering (D.E)</Link>
+                <Link href="/courses" className="text-gray-400 hover:text-orange-400 transition-colors text-sm">Diploma in Engineering (D.E)</Link>
               </li>
               <li>
-                <Link href="#courses" className="text-gray-400 hover:text-orange-400 transition-colors text-sm">Diploma to Degree Entrance Test (DDCET)</Link>
+                <Link href="/courses" className="text-gray-400 hover:text-orange-400 transition-colors text-sm">Diploma to Degree Entrance Test (DDCET)</Link>
               </li>
               <li>
-                <Link href="#courses" className="text-gray-400 hover:text-orange-400 transition-colors text-sm">Bachelor of Engineering (B.E)</Link>
+                <Link href="/courses" className="text-gray-400 hover:text-orange-400 transition-colors text-sm">Bachelor of Engineering (B.E)</Link>
               </li>
             </ul>
           </div>

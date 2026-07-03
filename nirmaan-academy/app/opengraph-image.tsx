@@ -71,7 +71,7 @@ export default async function Image() {
             color: "#60a5fa",
           }}
         >
-          nirmaanacademy.com
+          nirmaanacademy.in
         </div>
       </div>
     ),

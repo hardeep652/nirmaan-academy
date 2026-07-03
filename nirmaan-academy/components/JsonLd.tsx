@@ -1,4 +1,4 @@
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nirmaanacademy.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nirmaanacademy.in";
 
 const organizationJsonLd = {
   "@context": "https://schema.org",

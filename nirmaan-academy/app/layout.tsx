@@ -36,7 +36,8 @@ export const metadata: Metadata = {
     template: "%s | Nirmaan Academy",
   },
   icons: {
-    icon: "https://res.cloudinary.com/dkzmths4e/image/upload/v1781945973/lsqjzszlc5gwtbg7z4qg.png",
+    icon: "/nr.png",
+    apple: "/nr.png",
   },
   description:
     "Nirmaan Academy offers expert DDCET coaching, degree engineering, and diploma engineering classes in Ahmedabad with 2500+ trained students and 180+ top rankers.",
@@ -110,7 +111,6 @@ export default function RootLayout({
         />
         <meta name="theme-color" content="#062b5b" />
         <link rel="manifest" href="/manifest.json" />
-        <link rel="apple-touch-icon" href="/nirmaan-logo.png" />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         <link rel="alternate" hrefLang="en-in" href={siteUrl} />

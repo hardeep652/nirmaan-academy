@@ -107,13 +107,20 @@ export default function Footer() {
           </p>
           <p className="text-center text-gray-500 text-xs mt-2 flex items-center justify-center gap-1">
             Developed by
-            <Image
-              src="/Revonis_Logo (Edited).png"
-              alt="Revonis"
-              width={70}
-              height={20}
-              className="inline-block h-4 w-auto"
-            />
+            <a
+              href="https://www.revonis.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center hover:opacity-80 transition-opacity"
+            >
+              <Image
+                src="/Revonis_Logo (Edited).png"
+                alt="Revonis"
+                width={70}
+                height={20}
+                className="inline-block h-4 w-auto"
+              />
+            </a>
           </p>
         </div>
       </div>

@@ -39,7 +39,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="min-h-[calc(100svh-5rem)] sm:min-h-[calc(85svh-5rem)] flex items-center justify-center relative overflow-hidden pt-0 sm:pt-12 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8"
+      className="min-h-[calc(100svh-3rem)] flex items-center justify-center relative overflow-hidden pt-0 sm:pt-12 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8"
       style={{
         background: `
           radial-gradient(circle at 20% 20%, rgba(255,166,64,0.26), transparent 24%),

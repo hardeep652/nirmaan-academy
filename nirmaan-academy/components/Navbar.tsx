@@ -36,7 +36,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav Links */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden xl:flex items-center gap-5 2xl:gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -49,7 +49,7 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Buttons */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden xl:flex items-center gap-4">
             <Link
               href="https://web.classplusapp.com/login?orgCode=nir"
               target="_blank"
@@ -62,8 +62,11 @@ export default function Navbar() {
 
           {/* Mobile Hamburger */}
           <button
+            type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden text-white text-2xl flex flex-col gap-1 p-2"
+            aria-expanded={isOpen}
+            aria-controls="primary-mobile-navigation"
+            className="xl:hidden text-white text-2xl flex flex-col gap-1 p-2"
             aria-label="Toggle navigation menu"
           >
             <span
@@ -86,7 +89,7 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="lg:hidden border-t border-white border-opacity-10 overflow-y-auto max-h-[calc(100dvh-4rem)]">
+          <div id="primary-mobile-navigation" className="xl:hidden border-t border-white border-opacity-10 overflow-y-auto max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-5rem)]">
             <div className="flex flex-col gap-1 py-4 px-2">
               {navLinks.map((link) => (
                 <Link

@@ -76,13 +76,13 @@ export default function HeroSection() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto w-full">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+        <div className="grid min-w-0 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-16 items-center">
           {/* Left Column */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="text-center lg:text-left space-y-4 sm:space-y-6"
+            className="min-w-0 text-center lg:text-left space-y-4 sm:space-y-6"
           >
             <motion.div variants={itemVariants}>
               <SectionBadge text="Engineering Classes in Ahmedabad" />
@@ -92,7 +92,7 @@ export default function HeroSection() {
               variants={itemVariants}
               className="text-white font-sora font-bold leading-tight"
               style={{
-                fontSize: "clamp(1.5rem, 5vw, 3.2rem)",
+                fontSize: "clamp(1.5rem, 4.5vw, 3.2rem)",
               }}
             >
               Build Your Engineering Future With{" "}
@@ -117,12 +117,12 @@ export default function HeroSection() {
             {/* CTA Buttons */}
             <motion.div
               variants={itemVariants}
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+              className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start"
             >
-              <Link href="/admissions" className="px-8 py-3 rounded-lg gradient-orange text-white font-bold hover:shadow-xl transition-shadow inline-block">
+              <Link href="/admissions" className="w-full sm:w-auto sm:min-w-0 px-6 sm:px-8 py-3 rounded-lg gradient-orange text-white font-bold hover:shadow-xl transition-shadow inline-block text-center">
                 Apply Now
               </Link>
-              <Link href="/courses" className="px-8 py-3 rounded-lg border-2 border-white text-white font-bold hover:bg-white hover:text-blue-900 transition-colors">
+              <Link href="/courses" className="w-full sm:w-auto sm:min-w-0 px-6 sm:px-8 py-3 rounded-lg border-2 border-white text-white font-bold hover:bg-white hover:text-blue-900 transition-colors text-center">
                 Explore Courses
               </Link>
             </motion.div>
@@ -133,7 +133,7 @@ export default function HeroSection() {
             initial={{ scale: 0.85, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.15 }}
-            className="relative hidden md:block"
+            className="relative hidden min-w-0 lg:block"
           >
             {/* Glow Effect */}
             <div
@@ -148,7 +148,7 @@ export default function HeroSection() {
             <GlassCard className="relative z-10 p-3 sm:p-5 shadow-2xl">
               <div className="relative w-full rounded-[var(--radius-lg)] overflow-hidden bg-gradient-to-br from-blue-500/20 to-orange-500/20">
                 {/* Image Container */}
-                <div className="relative w-full aspect-[4/5] md:h-[400px] lg:h-[500px] xl:h-[550px] flex items-center justify-center overflow-hidden">
+                <div className="relative w-full aspect-[4/5] max-h-[min(70vh,550px)] lg:aspect-auto lg:h-[min(62vh,500px)] xl:h-[550px] flex items-center justify-center overflow-hidden">
                   <Image
                     src="https://res.cloudinary.com/dkzmths4e/image/upload/v1781945376/cqixdonnlttg479y8jvs.png"
                     alt="Nirmaan Academy Teachers"

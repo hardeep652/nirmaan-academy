@@ -4,7 +4,8 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Nirmaan Academy",
+  title: "Contact Nirmaan Academy | Ahmedabad",
+  alternates: { canonical: "/contact" },
   description: "Get in touch with Nirmaan Academy for admission inquiries, DDCET coaching details, and more.",
 };
 

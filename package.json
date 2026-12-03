@@ -2,5 +2,11 @@
   "dependencies": {
     "framer-motion": "^12.42.0",
     "lucide-react": "^1.22.0"
+  },
+  "scripts": {
+    "dev": "npm --prefix nirmaan-academy run dev",
+    "build": "npm --prefix nirmaan-academy run build",
+    "start": "npm --prefix nirmaan-academy run start",
+    "lint": "npm --prefix nirmaan-academy run lint"
   }
 }

@@ -5,7 +5,9 @@ import { client } from "@/lib/appwrite";
 
 export default function AppwriteInitializer() {
   useEffect(() => {
-    client.ping();
+    try {
+      client.ping().catch(() => {});
+    } catch {}
   }, []);
 
   return null;

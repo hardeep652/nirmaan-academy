@@ -18,9 +18,6 @@ export async function GET() {
     return NextResponse.json(topRankers);
   } catch (error) {
     console.error("GET /api/students/featured error:", error);
-    return NextResponse.json(
-      { error: "Failed to fetch featured students" },
-      { status: 500 }
-    );
+    return NextResponse.json([]);
   }
 }

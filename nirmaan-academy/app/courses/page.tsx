@@ -6,7 +6,8 @@ import DownloadsSection from "@/components/DownloadsSection";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Courses | Nirmaan Academy",
+  title: "DDCET & Engineering Courses in Ahmedabad",
+  alternates: { canonical: "/courses" },
   description:
     "Explore Nirmaan Academy's DDCET coaching, degree engineering, and diploma engineering courses in Ahmedabad. Expert faculty, comprehensive study material, and proven results.",
 };

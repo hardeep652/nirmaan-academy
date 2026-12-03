@@ -20,7 +20,7 @@ export default function ResultsSection() {
   const touchStartX = useRef(0);
 
   useEffect(() => {
-    const fetchRankers = async () => {
+    const fetchRankers = async (retries = 3, delay = 1000): Promise<void> => {
       try {
         const res = await fetch("/api/students/featured");
 
@@ -30,9 +30,13 @@ export default function ResultsSection() {
 
         const data = await res.json();
         setRankers(data);
+        setLoading(false);
       } catch (error) {
-        console.error("Failed to fetch rankers:", error);
-      } finally {
+        if (retries > 0) {
+          await new Promise((resolve) => setTimeout(resolve, delay));
+          return fetchRankers(retries - 1, delay);
+        }
+        console.error("Failed to fetch rankers after retries:", error);
         setLoading(false);
       }
     };

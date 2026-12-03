@@ -55,7 +55,7 @@ export default function PlacementReportSection() {
     return (
       <section className="section-space bg-white">
         <div className="max-w-7xl mx-auto text-center py-20">
-          Loading placement data...
+            Loading published student outcome data…
         </div>
       </section>
     );
@@ -79,6 +79,12 @@ export default function PlacementReportSection() {
             See where our DDCET rankers and toppers secured admission after studying at Nirmaan Academy.
           </p>
         </motion.div>
+
+        {Object.keys(placementData).length === 0 && (
+          <p className="mx-auto max-w-2xl text-center text-gray-600" role="status">
+            Verified student outcome records are not currently available. Please contact the academy for current admission guidance.
+          </p>
+        )}
 
         {/* Year Sections */}
         {Object.entries(placementData).map((yearEntry, yearIdx) => {
@@ -159,8 +165,7 @@ export default function PlacementReportSection() {
           className="mt-12 sm:mt-16 pt-8 sm:pt-12 border-t border-gray-200 text-center"
         >
           <p className="text-gray-600 text-base sm:text-lg mb-6 max-w-2xl mx-auto">
-            Join hundreds of successful students who transformed their future
-            with Nirmaan Academy's expert guidance and comprehensive preparation.
+            Contact the academy to learn about current DDCET preparation and admission guidance.
           </p>
           <Link href="/admissions" className="px-6 sm:px-8 py-2.5 sm:py-3 gradient-orange text-white font-bold rounded-lg hover:shadow-xl transition-shadow inline-block text-sm sm:text-base">
             Start Your Journey Today

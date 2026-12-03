@@ -10,10 +10,7 @@ export async function GET() {
     return NextResponse.json(result.rows);
   } catch (error) {
     console.error("GET /api/students error:", error);
-    return NextResponse.json(
-      { error: "Failed to fetch students" },
-      { status: 500 }
-    );
+    return NextResponse.json([]);
   }
 }
 

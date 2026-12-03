@@ -5,7 +5,8 @@ import AdmissionsForm from "@/components/AdmissionsForm";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Admissions | Nirmaan Academy",
+  title: "Admissions | Apply to Nirmaan Academy Ahmedabad",
+  alternates: { canonical: "/admissions" },
   description: "Apply for admission to Nirmaan Academy — DDCET coaching, engineering tuition, and more.",
 };
 

@@ -40,9 +40,6 @@ export async function GET(
 );
   } catch (error) {
     console.error("GET /api/students/year/[year] error:", error);
-    return NextResponse.json(
-      { error: "Failed to fetch students by year" },
-      { status: 500 }
-    );
+    return NextResponse.json([]);
   }
 }

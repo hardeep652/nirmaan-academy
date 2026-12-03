@@ -27,7 +27,7 @@ const playfair = Playfair_Display({
   weight: ["700"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nirmaanacademy.in";
+const siteUrl = "https://www.nirmaanacademy.in";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -57,9 +57,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: "Nirmaan Academy",
-    title: "Nirmaan Academy | Engineering Classes in Ahmedabad",
+    title: "Nirmaan Academy | DDCET & Engineering Coaching in Ahmedabad",
     description:
-      "Nirmaan Academy offers expert DDCET coaching, degree engineering, and diploma engineering classes in Ahmedabad with 2500+ trained students and 180+ top rankers.",
+      "Prepare for DDCET and engineering studies with Nirmaan Academy in Ahmedabad. Explore coaching programs, student outcomes, faculty, and admission information.",
     url: siteUrl,
     images: [
       {
@@ -72,9 +72,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nirmaan Academy | Engineering Classes in Ahmedabad",
+    title: "Nirmaan Academy | DDCET & Engineering Coaching in Ahmedabad",
     description:
-      "Nirmaan Academy offers expert DDCET coaching, degree engineering, and diploma engineering classes in Ahmedabad with 2500+ trained students and 180+ top rankers.",
+      "Prepare for DDCET and engineering studies with Nirmaan Academy in Ahmedabad. Explore coaching programs, student outcomes, faculty, and admission information.",
     images: ["/nirmaan-logo.png"],
   },
   robots: {
@@ -88,9 +88,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
   category: "education",
 };
 

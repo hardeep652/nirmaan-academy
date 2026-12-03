@@ -150,7 +150,7 @@ export default function HeroSection() {
                 {/* Image Container */}
                 <div className="relative w-full aspect-[4/5] max-h-[min(70vh,550px)] lg:aspect-auto lg:h-[min(62vh,500px)] xl:h-[550px] flex items-center justify-center overflow-hidden">
                   <Image
-                    src="https://res.cloudinary.com/dkzmths4e/image/upload/v1781945376/cqixdonnlttg479y8jvs.png"
+                    src="/hero-teachers.png"
                     alt="Nirmaan Academy Teachers"
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
